@@ -118,10 +118,21 @@ public final class ControlledInventoryManager implements Listener {
 
     public void toggleJudgment(Player player){
         if(!plugin.gameInstance.getWWPlayerNames().contains(player.getName())||!plugin.gameInstance.isActive())return;
-        if(!plugin.gameInstance.getWWPlayer(player.getName()).isAlive())return;
-        if(plugin.gameInstance.getWWPlayer(player.getName())==plugin.gameInstance.getSentenced())return;
-        
+
         PlayerInventory inventory = player.getInventory();
+
+        
+        if(!plugin.gameInstance.getWWPlayer(player.getName()).isAlive())return;
+        if(plugin.gameInstance.getWWPlayer(player.getName())==plugin.gameInstance.getSentenced()){
+            if(!plugin.gameInstance.canJudge()){
+            inventory.setItem(7, new ItemStack(Material.AIR));
+            inventory.setItem(8, new ItemStack(Material.AIR));
+            return;
+        }
+        return;
+        }
+        
+        
 
         if(!plugin.gameInstance.canJudge()){
             inventory.setItem(7, new ItemStack(Material.AIR));

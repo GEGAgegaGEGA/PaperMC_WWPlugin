@@ -292,10 +292,6 @@ Bukkit.getScheduler().runTaskLater(this, ()->{
     }
     for(Player p: Bukkit.getOnlinePlayers()){
       for (Player viewer : Bukkit.getOnlinePlayers()) {
-        WWPlayer wwp = gameInstance.getWWPlayer(p.getName());
-        if(wwp!=null&&!wwp.isAlive()&&wwp.killed()){
-          viewer.hidePlayer(this, p);
-        }
           viewer.unlistPlayer(p);
       }
     }
@@ -316,7 +312,7 @@ Bukkit.getScheduler().runTaskLater(this, ()->{
     WWPlayer p = gameInstance.getWWPlayer(event.getPlayer().getName());
       if(p!=null){
               if(p.getHouse()!=null){
-              event.getPlayer().setRespawnLocation(p.getHouse().location,true);
+              
             }
                                     
         if(!p.isAlive()){
@@ -324,57 +320,6 @@ Bukkit.getScheduler().runTaskLater(this, ()->{
           if(!p.killed())event.getPlayer().kill();
           gameInstance.killWWPlayer(p);
           p.kill();
-        }else{
-          
-                    inventoryManager.toggleJudgment(event.getPlayer());
-                    if(!gameInstance.canJudge())gameInstance.setWWPlayerJudgment(p, 0);
-          if(gameInstance.getPhase()==GamePhase.DISCUSSION||gameInstance.getPhase()==GamePhase.VOTING||gameInstance.getPhase()==GamePhase.DUSK||gameInstance.getPhase()==GamePhase.DAWN){
-            if(p.getHouse()!=null)event.getPlayer().teleport(p.getHouse().tpout);
-            nameTagManager.showNameTag(event.getPlayer());
-          }else if(gameInstance.getPhase()==GamePhase.DEFENSE||gameInstance.getPhase()==GamePhase.JUDGMENT){
-            
-        Bukkit.getScheduler().runTask(this, () -> hideHand(event.getPlayer()));
-            nameTagManager.hideNameTag(event.getPlayer());
-            if(gameInstance.getSentenced()!=null&&p.getName().equals(gameInstance.getSentenced().getName())){
-                    if(sceneManager.getLocation("trial_stage")!=null)
-                            event.getPlayer().teleport(sceneManager.getLocation("trial_stage"));
-            }else{
-                  if(sceneManager.getLocation("trial_audience")!=null){
-                    Location l=sceneManager.getLocation("trial_audience").add(5,0,-1);
-                    if(sceneManager.getLocation("trial_stage")!=null)
-                                l.setDirection(sceneManager.getLocation("trial_stage").toVector().subtract(l.toVector()));
-                            event.getPlayer().teleport(l);
-                  }
-                      event.getPlayer().setInvisible(true);
-                      
-                      event.getPlayer().setCollidable(false);
-                      nameTagManager.hideNameTag(event.getPlayer());
-                            for(Player viewer: Bukkit.getServer().getOnlinePlayers()){
-                                viewer.hidePlayer(this, event.getPlayer());
-                            }
-                            if(gameInstance.getWWPlayerJudgment(p)<0){
-                              inventoryManager.toggleJudgmentEnchant(event.getPlayer(), 7);
-                            }else if(gameInstance.getWWPlayerJudgment(p)>0){
-                              inventoryManager.toggleJudgmentEnchant(event.getPlayer(), 8);
-                            }
-            }
-
-          }else if(gameInstance.getPhase()==GamePhase.SENTENCE){
-            nameTagManager.hideNameTag(event.getPlayer());
-              if(sceneManager.getLocation("execution_audience")!=null)
-                  event.getPlayer().teleport(sceneManager.getLocation("execution_audience"));
-                  event.getPlayer().setInvisible(true);
-                  event.getPlayer().setCollidable(false);
-                  
-                            nameTagManager.hideNameTag(event.getPlayer());
-                            for(Player viewer: Bukkit.getServer().getOnlinePlayers()){
-                                viewer.hidePlayer(this, event.getPlayer());
-                            }
-          }else if(gameInstance.getPhase()==GamePhase.NIGHT||gameInstance.getPhase()==GamePhase.POST_NIGHT){
-            nameTagManager.hideNameTag(event.getPlayer());
-            if(p.getRole().werewolf&&sceneManager.getLocation("wolf_den")!=null)event.getPlayer().teleport(sceneManager.getLocation("wolf_den"));
-            else if(p.getHouse()!=null)event.getPlayer().teleport(p.getHouse().location);
-          }
         }
       }else{
         event.getPlayer().setRespawnLocation(sceneManager.getLocation("default_spawnpoint"),true);
@@ -599,7 +544,7 @@ if(!gameInstance.isActive())return;
           itemHider.hideHeldItemFromEveryone(target);
         });
       }
-    private void hideHand(Player target) {
+    public void hideHand(Player target) {
         ItemStack air = new ItemStack(Material.AIR);
 
         for (Player viewer : target.getWorld().getPlayers()) {
